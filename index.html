@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sambung Ayat | P'Nata</title>
+  <meta name="description" content="Belajar Al-Qur'an sambil bermain untuk anak PAUD, TK, dan kelas 1–2 SD.">
+  <meta name="theme-color" content="#10b981">
+  <link rel="icon" href="assets/img/pnata-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="top">
+      <img class="top-icon" src="assets/img/pnata-icon.png" alt="" onerror="this.remove()">
+      <button id="homeBtn" type="button" class="icon-btn" hidden aria-label="Kembali ke pilihan level">⬅ Level</button>
+      <div class="top-title">
+        <h1>📖 Sambung Ayat</h1>
+        <p>Belajar Al-Qur’an Sambil Bermain!</p>
+      </div>
+      <button id="soundToggle" type="button" class="icon-btn" aria-label="Bisukan suara" aria-pressed="false">
+        <span id="soundOn">🔊</span><span id="soundOff" hidden>🔇</span>
+      </button>
+    </header>
+
+    <section id="startScreen" class="screen center">
+      <div class="hero" aria-hidden="true">📖</div>
+      <h2>Pintar Mengaji Juz ’Amma</h2>
+      <p class="muted">Untuk anak PAUD, TK, dan kelas 1–2 SD</p>
+      <button id="startBtn" type="button" class="btn btn-green wide">▶ MULAI BERMAIN</button>
+      <div class="hints">
+        <p class="hint hint-amber">⭐ Kumpulkan hingga 3 bintang!</p>
+        <p class="hint hint-sky">🔊 Tekan tombol untuk mendengarkan ayat.</p>
+      </div>
+    </section>
+
+    <section id="levelScreen" class="screen" hidden>
+      <div class="center">
+        <h2>Pilih Tingkat Kesulitan</h2>
+        <p class="muted">Pilih level yang ingin kamu mainkan</p>
+      </div>
+      <div id="levelGrid" class="level-grid"></div>
+      <button id="backBtn" type="button" class="link-btn">Kembali ke Halaman Depan</button>
+    </section>
+
+    <section id="gameScreen" class="screen" hidden>
+      <h2 class="sr-only">Permainan sambung ayat</h2>
+      <div class="status">
+        <span><span id="levelBadge">Level 1</span> · Soal <span id="questionNumber">1</span>/10</span>
+        <span>⭐ <span id="scoreDisplay">0</span></span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Kemajuan soal" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progressTrack">
+        <div id="progressFill" class="bar-fill"></div>
+      </div>
+      <div class="question">
+        <p id="surahBadge" class="badge"></p>
+        <p class="instruction">Lanjutkan ayat di bawah ini:</p>
+        <p id="questionAyah" lang="ar" dir="rtl" class="arabic q-ayah"></p>
+        <p id="questionLatin" class="latin"></p>
+        <button id="playBtn" type="button" class="btn btn-amber">🔊 Dengarkan Ayat</button>
+        <audio id="ayahAudio" preload="none"></audio>
+        <p id="audioStatus" class="audio-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="optionsContainer" class="options" role="group" aria-label="Pilihan jawaban"></div>
+      <div id="feedbackBox" class="feedback" hidden role="status" aria-live="polite">
+        <p id="feedbackText"></p>
+        <div class="feedback-actions">
+          <button id="listenAnswerBtn" type="button" class="btn btn-amber small">🔊 Dengar Jawaban</button>
+          <button id="nextBtn" type="button" class="btn btn-green small">Lanjut ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen center" hidden>
+      <div class="hero" aria-hidden="true">🏆</div>
+      <h2>Alhamdulillah! Selesai!</h2>
+      <p class="muted">Kamu telah menyelesaikan level ini.</p>
+      <p id="starsResult" class="stars"></p>
+      <div class="score-box">
+        <p class="score-cap">TOTAL SKOR KAMU</p>
+        <p id="finalScore" class="score-num"></p>
+        <p id="accuracyText" class="muted"></p>
+      </div>
+      <button id="replayBtn" type="button" class="btn btn-green wide">↻ Main Lagi Level Ini</button>
+      <button id="nextLevelBtn" type="button" class="btn btn-sky wide">Level Berikutnya ▶</button>
+      <button id="otherLevelBtn" type="button" class="link-btn">Pilih Level Lain</button>
+    </section>
+  </main>
+
+  <div class="pnata-mark" aria-label="Identitas pembuat">
+    <img src="assets/img/pnata-icon.png" alt="" onerror="this.remove()"> <span>P'Nata</span>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
