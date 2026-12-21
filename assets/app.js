@@ -23,6 +23,7 @@
   // ---------- audio ----------
   function stopSpeech() {
     speechToken++;
+    stopVoice();
     ayahAudio.pause();
     ayahAudio.removeAttribute("src");
     ayahAudio.load();
@@ -54,6 +55,35 @@
     if (p && p.then) p.then(() => { $("audioStatus").textContent = "Memutar audio ayat…"; })
                       .catch(() => speakFallback(s.verses[idx][0]));
   }
+  // ---------- suara otomatis ----------
+  const player = new Audio();
+  let run = 0;
+  function stopVoice() { run++; player.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel(); document.querySelectorAll(".speaking").forEach(e => e.classList.remove("speaking")); }
+  function tts(text, lang) {
+    return new Promise(done => {
+      const v = "speechSynthesis" in window && speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(lang));
+      if (!v || !text) return done();
+      const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = .8; u.onend = u.onerror = done; speechSynthesis.speak(u);
+    });
+  }
+  // c = {src, text, lang, el}. Jika berkas belum ada, dipakai suara bawaan perangkat (bila tersedia).
+  async function playQueue(clips) {
+    stopVoice(); const me = run;
+    for (const c of clips) {
+      if (me !== run) return;
+      c.el?.classList.add("speaking");
+      const ok = await new Promise(done => { player.onended = () => done(true); player.onerror = () => done(false); player.src = c.src; player.play().catch(() => done(false)); });
+      if (me !== run) return;
+      if (!ok) await tts(c.text, c.lang);
+      c.el?.classList.remove("speaking");
+    }
+  }
+  const say = (name, text) => ({ src: `assets/audio/${name}.mp3`, text, lang: "id" });
+  const ayah = (v, el) => {
+    for (const s of Object.values(SURAHS)) { const i = s.verses.indexOf(v); if (i >= 0) return { src: `https://everyayah.com/data/Alafasy_128kbps/${String(s.number).padStart(3, "0")}${String(i + 1).padStart(3, "0")}.mp3`, el }; }
+  };
+  let readClips = [];
+  function readQuestion() { if (!muted) { stopSpeech(); playQueue(readClips); } }
   function beep(ok) {
     if (muted) return;
     try {
@@ -145,6 +175,10 @@
       b.addEventListener("click", () => answer(b));
       list.append(b);
     }
+    const s = SURAHS[key];
+    readClips = [say("instruksi", "Dengarkan ayat ini, lalu pilih sambungannya."), ayah(s.verses[idx]),
+      ...[...list.children].flatMap((b, n) => [say("pilihan" + (n + 1), "Pilihan " + (n + 1)), ayah(options[n].v, b)])];
+    readQuestion();
   }
   function answer(button) {
     if (answered) return;
@@ -163,6 +197,7 @@
     $("feedbackText").textContent = ok ? "Hebat! Jawaban benar! 🎉" : "Belum tepat. Ini jawaban yang benar, yuk dengarkan! 😊";
     $("nextBtn").textContent = qIndex === 9 ? "Lihat Hasil ▶" : "Lanjut ▶";
     box.hidden = false;
+    if (!muted) playQueue(ok ? [say("benar", "Hebat! Jawabanmu benar.")] : [say("salah", "Belum tepat. Yuk, dengarkan jawaban yang benar."), ayah(SURAHS[current.key].verses[current.idx + 1])]);
     $("nextBtn").focus({ preventScroll: false });
   }
   function next() {
@@ -190,7 +225,7 @@
   $("replayBtn").addEventListener("click", () => startLevel(level));
   $("nextLevelBtn").addEventListener("click", () => startLevel(level + 1));
   $("otherLevelBtn").addEventListener("click", () => { renderLevels(); show("levelScreen"); });
-  $("playBtn").addEventListener("click", () => current && playVerse(current.key, current.idx));
+  $("playBtn").addEventListener("click", readQuestion);
   $("listenAnswerBtn").addEventListener("click", () => current && playVerse(current.key, current.idx + 1));
   $("nextBtn").addEventListener("click", next);
   $("soundToggle").addEventListener("click", () => {

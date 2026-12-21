@@ -98,3 +98,5 @@ h2{margin:0;font-size:24px;font-weight:700}
 .pnata-mark img{background:#fff;border-radius:5px;width:20px;height:20px;object-fit:contain}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.option.speaking{outline:5px solid #f59e0b;outline-offset:3px}

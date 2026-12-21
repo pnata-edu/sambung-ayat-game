@@ -1,6 +1,6 @@
 // Service worker sederhana: simpan berkas gim agar bisa dibuka tanpa internet.
 // Naikkan VERSION setiap kali berkas gim diubah.
-const VERSION = "sambung-ayat-v2";
+const VERSION = "sambung-ayat-v3";
 const FILES = [
   "./", "index.html", "assets/style.css", "assets/data.js", "assets/app.js",
   "assets/img/pnata-icon.png",
