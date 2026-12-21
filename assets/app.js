@@ -103,6 +103,7 @@
   // ---------- layar ----------
   function show(id) {
     stopSpeech();
+    document.body.dataset.screen = id;
     for (const n of ["startScreen", "levelScreen", "gameScreen", "resultScreen"]) $(n).hidden = n !== id;
     $("homeBtn").hidden = !(id === "gameScreen" || id === "resultScreen");
     window.scrollTo(0, 0);
@@ -115,7 +116,7 @@
       b.type = "button";
       b.className = `level-btn ${L.tone}`;
       const stars = store.get(n);
-      b.innerHTML = `LEVEL ${n} · ${L.title}<small>${L.info}</small>` +
+      b.innerHTML = `<img class="lv-ic" src="assets/img/level${n}.webp" alt="">LEVEL ${n} · ${L.title}<small>${L.info}</small>` +
         (stars ? `<span class="lv-stars" aria-label="${stars} dari 3 bintang">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</span>` : "");
       b.addEventListener("click", () => startLevel(Number(n)));
       grid.append(b);

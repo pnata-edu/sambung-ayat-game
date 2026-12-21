@@ -100,3 +100,8 @@ h2{margin:0;font-size:24px;font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .option.speaking{outline:5px solid #f59e0b;outline-offset:3px}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/bg-soal.webp) center/cover}
+body[data-screen="startScreen"]::before,body:not([data-screen])::before{background-image:url(img/bg-home.webp)}
+.lv-ic{width:64px;height:64px;float:left;margin-right:10px;border-radius:14px}
+.card{background:rgba(255,255,255,.9)}
