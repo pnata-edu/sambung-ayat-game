@@ -46,7 +46,7 @@
     if (muted) { $("audioStatus").textContent = "Suara sedang dibisukan."; return; }
     stopSpeech();
     const s = SURAHS[key];
-    const url = `https://everyayah.com/data/Alafasy_128kbps/${String(s.number).padStart(3, "0")}${String(idx + 1).padStart(3, "0")}.mp3`;
+    const url = `https://everyayah.com/data/Husary_Muallim_128kbps/${String(s.number).padStart(3, "0")}${String(idx + 1).padStart(3, "0")}.mp3`;
     ayahAudio.src = url;
     ayahAudio.onerror = () => speakFallback(s.verses[idx][0]);
     ayahAudio.onended = () => { $("audioStatus").textContent = ""; };
@@ -80,7 +80,7 @@
   }
   const say = (name, text) => ({ src: `assets/audio/${name}.mp3`, text, lang: "id" });
   const ayah = (v, el) => {
-    for (const s of Object.values(SURAHS)) { const i = s.verses.indexOf(v); if (i >= 0) return { src: `https://everyayah.com/data/Alafasy_128kbps/${String(s.number).padStart(3, "0")}${String(i + 1).padStart(3, "0")}.mp3`, el }; }
+    for (const s of Object.values(SURAHS)) { const i = s.verses.indexOf(v); if (i >= 0) return { src: `https://everyayah.com/data/Husary_Muallim_128kbps/${String(s.number).padStart(3, "0")}${String(i + 1).padStart(3, "0")}.mp3`, el }; }
   };
   let readClips = [];
   function readQuestion() { if (!muted) { stopSpeech(); playQueue(readClips); } }
