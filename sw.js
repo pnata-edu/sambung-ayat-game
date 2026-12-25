@@ -1,6 +1,6 @@
 // Service worker sederhana: simpan berkas gim agar bisa dibuka tanpa internet.
 // Naikkan VERSION setiap kali berkas gim diubah.
-const VERSION = "sambung-ayat-v4";
+const VERSION = "sambung-ayat-v4-sfx1";
 const FILES = [
   "assets/img/bg-home.webp", "assets/img/bg-soal.webp", "assets/img/level1.webp", "assets/img/level2.webp", "assets/img/level3.webp", "assets/img/level4.webp",
   "./", "index.html", "assets/style.css", "assets/data.js", "assets/app.js",
